@@ -1,0 +1,11 @@
+/bin/
+/*.exe
+/*.out
+/*.test
+
+.vscode/
+.idea/
+
+*.log
+
+ent/gen/entc.go
