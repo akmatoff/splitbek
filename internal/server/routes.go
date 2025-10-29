@@ -1,3 +1,3 @@
 package server
 
-func RegisterRoutes(s *Server)
+func RegisterRoutes(s *Server) {}

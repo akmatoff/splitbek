@@ -1,0 +1,44 @@
+services:
+  backend:
+    build: .
+    container_name: splitbek_backend
+    ports:
+      - "6000:6000"
+    restart: unless-stopped
+    volumes:
+      - backend_data:/app
+    depends_on:
+      - database
+    environment:
+      DATABASE_HOST: database
+      DATABASE_PORT: 5432
+      DATABASE_USER: postgres
+      DATABASE_PASSWORD: postgres
+      DATABASE_NAME: splitbek
+
+  database:
+    image: postgres:18
+    container_name: splitbek_db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: splitbek
+    ports:
+      - "5438:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+  redis:
+    image: redis:alpine
+    container_name: splitbek_redis
+    volumes:
+      - redis_data:/data
+    ports:
+      - "6388:6379"
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  redis_data:
+  backend_data:
